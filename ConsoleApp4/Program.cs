@@ -1,77 +1,65 @@
-﻿namespace ConsoleApp4
+﻿using System;
+
+
+namespace ConsoleApp4
 {
-    class QuickSort
-    {
-        public int[] A;
-
-        public QuickSort(int[] tomb)
-        {
-            this.A = tomb;
-        }
-
-        public void Gyorsrendezes(int p, int r)
-        {
-            if (p < r)   
-            {
-                int q = Feloszt(p, r);
-                Gyorsrendezes(p, q);
-                Gyorsrendezes(q + 1, r);
-            }
-        }
-
-        private int Feloszt(int p, int r)
-        {
-            int k = A[p];  
-            int i = p;
-            int j = r;
-
-            while (i < j)
-            {
-                while (A[j] > k)
-                {
-                    j--;
-                }
-
-                while (i < j && A[i] <= k)
-                {
-                    i++;
-                }
-
-                if (i < j)
-                {
-                    Csere(i, j);
-                }
-            }
-
-            Csere(p, j);   
-            return j;      
-        }
-
-        private void Csere(int i, int j)
-        {
-            int temp = A[i];
-            A[i] = A[j];
-            A[j] = temp;
-        }
-    }
-
-
-    internal class Program
+    class Program
     {
         static void Main(string[] args)
         {
-            int[] tomb = { 5, 3, 2, 6, 9, 1, 4, 7 };
+            int[] array = { 10, 7, 8, 9, 1, 5 };
 
-            QuickSort qs = new QuickSort(tomb);
-            qs.Gyorsrendezes(0, tomb.Length - 1);
+            Console.WriteLine("Original array: ");
+            PrintArray(array);
 
-            Console.WriteLine("Rendezett tömb:");
-            foreach (int x in tomb)
-            {
-                Console.Write(x + " ");
-            }
+            QuickSort(array, 0, array.Length - 1);
+
+            Console.WriteLine("Sorted array: ");
+            PrintArray(array);
 
             Console.ReadKey();
+        }
+        static void QuickSort(int[] array, int low, int high)
+        {
+            if (low < high)
+            {
+                int index = Partition(array, low, high);
+                QuickSort(array, low, index - 1);
+                QuickSort(array, index + 1, high);
+            }
+        }
+        static int Partition(int[] array, int low, int high)
+        {
+            int chosenNumber = array[high]; 
+            int i = low - 1;
+
+            for (int j = low; j <= high - 1; j++)
+            {
+                if (array[j] < chosenNumber)
+                {
+                    i++;
+                    Swap(array, i, j);
+                }
+            }
+
+            Swap(array, i + 1, high);
+            return i + 1;
+        }
+
+        static void Swap(int[] array, int i, int j)
+        {
+            int temp = array[i];
+            array[i] = array[j];
+            array[j] = temp;
+        }
+
+        static void PrintArray(int[] array)
+        {
+            foreach (var value in array)
+            {
+                Console.Write(value + " ");
+            }
+            Console.WriteLine();
         }
     }
 }
